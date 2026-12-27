@@ -1,0 +1,12 @@
+2025-11-15T00:00 BC: highest point at -400 us
+2025-11-15T00:00 BD: highest point at -898 us
+2025-11-15T00:00 CD: highest point at -556 us
+the source that never moves: flat direction 1.019 long, 13 us too much along C to D
+2025-11-15T08:00 BC: highest point at 122 us
+2025-11-15T08:00 BD: highest point at -555 us
+2025-11-15T08:00 CD: highest point at -677 us
+the source that never moves: flat direction 1.019 long, 13 us too much along C to D
+2025-11-15T16:00 BC: highest point at 122 us
+2025-11-15T16:00 BD: highest point at -555 us
+2025-11-15T16:00 CD: highest point at -677 us
+the source that never moves: flat direction 1.019 long, 13 us too much along C to D

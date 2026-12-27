@@ -42,8 +42,9 @@ clock would, so a "no" has to come back in a second file:
 
 **This changes rule.md.** There a jump between files counted. The names give the start of a file to a millisecond, 64
 samples. The three files of 00:00 are all named `000000.000Z`, but that is rounded too, so a jump of up to a
-millisecond may come from the name and not from the clocks. Only the move inside each file counts. The jump between files
-is printed apart and gives no word. For the same reason a constant shift found in one file is not carried to another:
+millisecond may come from the name and not from the clocks. Only the move inside each file counts, and no jump
+between files is measured. The number printed as "window laid at" is the middle of the 2.2 ms in which the curves were
+followed. It is not a delay, and it may lie beyond what the frame allows. For the same reason a constant shift found in one file is not carried to another:
 step 2c has to find it anew in every file, with its own 30 arrivals.
 
 [check_sound.py](check_sound.py) tries the reading on made-up noise: good clocks, constant shifts of 0.3 and 20 ms,
