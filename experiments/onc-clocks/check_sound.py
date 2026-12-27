@@ -27,7 +27,7 @@ def sky(size, rng):
                             for j in range(3)] for i in range(3)])
 
 
-def made_up(shift, drift, own, ships, seed):
+def made_up(shift, drift, own, ships, seed, tones=0):
     rng = np.random.default_rng(seed)
     size = sound.READING * sound.RATE
     tone, root = sky(size, rng)
@@ -44,20 +44,45 @@ def made_up(shift, drift, own, ships, seed):
             wait = shift.get(x, 0) + drift.get(x, 0) * (part + 0.5) * sound.READING
             wave = np.fft.irfft(heard[i] * np.exp(-2j * np.pi * tone * wait), size)
             out[x].append(wave / wave.std() + own * rng.normal(size=size))
-    return {x: np.concatenate(parts) for x, parts in out.items()}
+    sounds = {x: np.concatenate(parts) for x, parts in out.items()}
+    count = np.arange(len(sounds["B"]))
+    for tone in rng.uniform(150, 15000, tones):
+        for x in LETTERS:
+            sounds[x] = sounds[x] + 0.3 * np.sin(2 * np.pi * tone * count / sound.RATE + rng.uniform(0, 2 * np.pi))
+    return sounds
 
 
-for name, shift, drift, own, ships, due in (
-        ("good clocks, the sea alone", {}, {}, 0.5, 0, "STEADY"),
-        ("good clocks, the sea under the noise of the instruments", {}, {}, 1.0, 0, "STEADY"),
-        ("good clocks, three ships of changing strength", {}, {}, 1.0, 3, "STEADY"),
-        ("D late by 300 us", {"D": 3e-4}, {}, 1.0, 0, "STEADY"),
-        ("D late by 20 ms", {"D": 2e-2}, {}, 1.0, 3, "STEADY"),
-        ("D drifts by 1 in a million, three ships", {}, {"D": 1e-6}, 1.0, 3, "NO"),
-        ("D drifts by 1 in a million, the sea alone", {}, {"D": 1e-6}, 0.5, 0, "NO"),
-        ("D drifts by 0.2 in a million", {}, {"D": 2e-7}, 1.0, 3, "UNCLEAR"),
-        ("nothing in common", {}, {}, 300.0, 0, "NOT READABLE")):
-    print(name)
-    got = sound.pairs_of(made_up(shift, drift, own, ships, 5))
-    assert got == due, (name, got, due)
+def quiet(_):
+    pass
+
+
+SLOW = {"D": 1e-6}
+for name, due, plain, shift, drift, own, ships, tones in (
+        ("good clocks, the sea alone", "STEADY", "STEADY", {}, {}, 0.5, 0, 0),
+        ("good clocks, the sea under the noise of the instruments", "STEADY", "STEADY", {}, {}, 1.0, 0, 0),
+        ("good clocks, three ships of changing strength", "STEADY", "STEADY", {}, {}, 1.0, 3, 0),
+        ("good clocks, 40 tones of the instruments", "STEADY", "STEADY", {}, {}, 1.0, 3, 40),
+        ("D late by 300 us", "STEADY", "STEADY", {"D": 3e-4}, {}, 1.0, 0, 0),
+        ("D late by 20 ms", "STEADY", "STEADY", {"D": 2e-2}, {}, 1.0, 3, 0),
+        ("D drifts by 1 in a million, three ships", "NO", "NO", {}, SLOW, 1.0, 3, 0),
+        ("D drifts by 1 in a million, the sea alone", "NO", "NO", {}, SLOW, 0.5, 0, 0),
+        ("D drifts by 1 in a million, the sea and 40 tones by the own count", "NO", None, {}, SLOW, 0.5, 0, 40),
+        ("D drifts by 1 in a million, three ships and 40 tones by the own count", "NO", None, {}, SLOW, 1.0, 3, 40),
+        ("D drifts by 0.2 in a million", "UNCLEAR", "UNCLEAR", {}, {"D": 2e-7}, 1.0, 3, 0),
+        ("nothing in common", "NOT READABLE", "NOT READABLE", {}, {}, 300.0, 0, 0)):
+    sounds = made_up(shift, drift, own, ships, 5, tones)
+    got, with_lines = sound.pairs_of(sounds, quiet)
+    print(f"{name}: {got}; with the lines {with_lines}")
+    assert got == due and with_lines == (plain or with_lines), (name, got, with_lines)
+    if due == "STEADY":
+        said = []
+        assert sound.word_of(sounds, said.append) == "STEADY", said
+        print("   ", said[-1])
+only = {x: 0.01 * s for x, s in made_up({}, SLOW, 300.0, 0, 5).items()}
+count = np.arange(len(only["B"]))
+for tone in np.random.default_rng(8).uniform(150, 15000, 40):
+    for x in LETTERS:
+        only[x] = only[x] + 3 * np.sin(2 * np.pi * tone * count / sound.RATE)
+print("a drift, nothing heard in common, 40 strong tones by the own count:", *sound.pairs_of(only, quiet), sep="  ")
+assert sound.pairs_of(only, quiet) == ["NOT READABLE", "STEADY"]
 print("all checks passed")

@@ -2,7 +2,7 @@
 
   python3 sound.py list  OUT 2025-11-15T00:00 B C D    names and sizes of the five-minute files, no sound
   python3 sound.py take  OUT 2025-11-15T00:00 B C D    fetch them
-  python3 sound.py noise OUT 2025-11-15T00:00 B C D    how the correlation of every pair moves, every 30 seconds
+  python3 sound.py noise OUT 2025-11-15T00:00 B C D    how the correlation of every pair moves, and the word
 
 `list` and `take` read a personal key from ONC_TOKEN and send it only in a request header.
 """
@@ -31,6 +31,10 @@ FINER = 16
 WIDE = 0.050
 GATE = 0.0011
 ROUNDS = 6
+AROUND = 50
+SHARP = 3
+SPREAD = 3
+BEND = 1e-4
 
 
 def named(out, start):
@@ -78,19 +82,44 @@ def take(out, start, letters):
         print(letter, name, f"{len(body) / 1e6:.1f} MB")
 
 
-def curves_of(one, two):
-    """Whitened correlation of `two` with `one` against the delay of `two`, from the odd and from the even blocks."""
+def spectra_of(one, two):
+    """Whitened cross-spectrum of `two` with `one` in every 30 seconds: readings x (odd, even blocks) x tones."""
     import numpy as np
-    count = min(len(one), len(two)) // BLOCK
     window = np.hanning(BLOCK)
-    a, b = (np.fft.rfft(x[:count * BLOCK].reshape(count, BLOCK) * window, axis=1) for x in (one, two))
-    cross = b * np.conj(a)
-    cross /= np.abs(cross) + 1e-30
+    length = READING * RATE
+    out = []
+    for i in range(min(len(one), len(two)) // length):
+        count = length // BLOCK
+        a, b = (np.fft.rfft(x[i * length:i * length + count * BLOCK].reshape(count, BLOCK) * window, axis=1)
+                for x in (one, two))
+        cross = b * np.conj(a)
+        cross /= np.abs(cross) + 1e-30
+        out.append([cross[0::2].mean(0), cross[1::2].mean(0)])
     tone = np.fft.rfftfreq(BLOCK, 1 / RATE)
-    cross[:, (tone < BAND[0]) | (tone > BAND[1])] = 0
+    out = np.array(out)
+    out[:, :, (tone < BAND[0]) | (tone > BAND[1])] = 0
+    return out
+
+
+def lines_of(spectra):
+    """Tones where the pair agrees over the whole file SHARP times better than the AROUND tones on either side do."""
+    import numpy as np
+    agree = np.abs(spectra.mean((0, 1)))
+    used = np.flatnonzero(agree)
+    chance = 1 / np.sqrt(len(spectra) * (READING * RATE // BLOCK))
+    sharp = np.zeros(len(agree), bool)
+    for k in used:
+        near = agree[max(used[0], k - AROUND):min(used[-1], k + AROUND) + 1]
+        sharp[k] = agree[k] > max(SHARP * np.median(near), 4 * chance)
+    return np.convolve(sharp, np.ones(2 * SPREAD + 1), "same") > 0
+
+
+def curves_of(spectra):
+    """The same against the delay of `two`."""
+    import numpy as np
     reach = int(WIDE * RATE * FINER)
-    whole = np.fft.irfft(np.array([cross[0::2].mean(0), cross[1::2].mean(0)]), BLOCK * FINER, axis=1)
-    return np.concatenate([whole[:, -reach:], whole[:, :reach + 1]], axis=1)
+    whole = np.fft.irfft(spectra, BLOCK * FINER, axis=2)
+    return np.concatenate([whole[:, :, -reach:], whole[:, :, :reach + 1]], axis=2)
 
 
 def slide(curve, against):
@@ -139,27 +168,49 @@ def verdict(move, error):
     return "STEADY" if move <= clocks.SAMPLE else "UNCLEAR"
 
 
-def pairs_of(sounds):
-    """sounds: letter -> samples begun at one moment. Prints how each pair moves and returns the word."""
+def pairs_of(sounds, told=print):
+    """sounds: letter -> samples begun at one moment. Tells how each pair moves.
+
+    Returns the word without the sharp lines, which is the one that counts, and the word with them.
+    """
     import numpy as np
-    length = READING * RATE
-    readings = min(map(len, sounds.values())) // length
-    move, error = 0.0, 0.0
+    move, error = [0.0, 0.0], [0.0, 0.0]
     for one, two in itertools.combinations(sorted(sounds), 2):
-        halves = np.array([curves_of(sounds[one][i * length:(i + 1) * length], sounds[two][i * length:(i + 1) * length])
-                           for i in range(readings)])
-        place, moved = follow(halves)
-        each = moved.mean(1)
-        own = np.sqrt(np.mean((moved[:, 0] - moved[:, 1]) ** 2)) / 2
-        thirds = [part.mean() for part in np.array_split(each, 3)]
-        move, error = max(move, max(thirds) - min(thirds)), max(error, own)
+        spectra = spectra_of(sounds[one], sounds[two])
+        lines = lines_of(spectra)
         reach = np.linalg.norm(np.subtract(FRAME[one], FRAME[two])) / clocks.SOUND
-        print(f"{one}{two}: common noise stands around {place * 1e6:.0f} us (the frame allows {reach * 1e6:.0f}); "
-              f"moves {' '.join(f'{m * 1e6:.0f}' for m in each)}; thirds {' '.join(f'{m * 1e6:.1f}' for m in thirds)}; "
-              f"error of one reading {own * 1e6:.1f}")
-    word = verdict(move, error)
-    print(f"largest move between thirds {move * 1e6:.1f} us, error of a reading {error * 1e6:.1f} us: {word}")
-    return word
+        for k, kept in enumerate((np.where(lines, 0, spectra), spectra)):
+            place, moved = follow(curves_of(kept))
+            each = moved.mean(1)
+            own = np.sqrt(np.mean((moved[:, 0] - moved[:, 1]) ** 2)) / 2
+            thirds = [part.mean() for part in np.array_split(each, 3)]
+            move[k], error[k] = max(move[k], max(thirds) - min(thirds)), max(error[k], own)
+            told(f"{one}{two} {'with lines' if k else f'without {lines.sum()} sharp tones'}: common noise around "
+                 f"{place * 1e6:.0f} us (the frame allows {reach * 1e6:.0f}); moves "
+                 f"{' '.join(f'{m * 1e6:.0f}' for m in each)}; thirds {' '.join(f'{m * 1e6:.1f}' for m in thirds)}; "
+                 f"error of one reading {own * 1e6:.1f}")
+    words = [verdict(m, e) for m, e in zip(move, error)]
+    for name, m, e, word in zip(("without the lines", "with them"), move, error, words):
+        told(f"{name}: largest move between thirds {m * 1e6:.1f} us, error of a reading {e * 1e6:.1f} us: {word}")
+    return words
+
+
+def bent(sound):
+    """The same recording with a clock that falls behind by BEND from its first to its last sample."""
+    import numpy as np
+    from scipy.ndimage import map_coordinates
+    place = np.arange(len(sound), dtype=float)
+    return map_coordinates(sound, [place * (1 - BEND * RATE / len(sound))], order=5, mode="nearest")
+
+
+def word_of(sounds, told=print):
+    """The word of one file: what the recording says, if a drift put into D by hand is seen."""
+    word = pairs_of(sounds, told)[0]
+    told(f"the same with D made to fall behind by {BEND * 1e6:.0f} us:")
+    trial = pairs_of(dict(sounds, D=bent(sounds["D"])), told)[0]
+    final = "NOT READABLE" if trial == "STEADY" else word
+    told(f"recording {word}, with the drift put in {trial}: {final}")
+    return final
 
 
 def noise(out, start, letters):
@@ -178,7 +229,7 @@ def noise(out, start, letters):
     for letter in letters:
         late = (latest - begins[letter]).total_seconds()
         sounds[letter] = sounds[letter][round(late * RATE):]
-    pairs_of(sounds)
+    word_of(sounds)
 
 
 if __name__ == "__main__":
