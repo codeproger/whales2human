@@ -1,8 +1,9 @@
 # Can a Canadian station tell where a click came from?
 
-**Not shown.** At Barkley the clocks of three hydrophones run steadily, but the constant shift between them was not
-measured, so no direction is given. The fourth, A, was never checked by sound. The [rule](rule.md) allowed one more try,
-it was used, and Barkley is closed. Data: Ocean Networks Canada ([policy](https://www.oceannetworks.ca/data/data-policy/)).
+**Not shown.** At Barkley the clocks of three hydrophones hold steady inside each of six five-minute files of
+15 November 2025; between the files this was not checked. The constant shift between the clocks was not measured, so no
+direction is given. The fourth, A, was never checked by sound. The [rule](rule.md) allowed one more try, it was used,
+and Barkley is closed. Data: Ocean Networks Canada ([policy](https://www.oceannetworks.ca/data/data-policy/)).
 
 ## What the channels say
 
@@ -15,7 +16,9 @@ it was used, and Barkley is closed. Data: Ocean Networks Canada ([policy](https:
 
 ([step1.txt](results/step1.txt).) "Together" means that each instrument reports itself within 15.6 µs of its own pulse. It
 does not show that the pulse reaches all four at one moment, or that the sound files carry the same time. Barkley is
-unclear because of 15 June 2026, when one offset reached 101.8 µs ([aside-codes.txt](results/aside-codes.txt)).
+unclear because of the status on 15 June 2026: at the worst instrument it had its usual value in 98.8% of the minutes,
+and the rule asks for 99%. The offsets passed that day, within one sample in 99.9% of the minutes. Apart from that, one of them briefly reached
+101.8 µs ([aside-codes.txt](results/aside-codes.txt)).
 
 ## What the sound of Barkley says
 
