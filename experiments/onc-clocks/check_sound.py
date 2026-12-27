@@ -1,0 +1,63 @@
+"""Check sound.py on made-up noise from above with clocks that are good, shifted, drifting or unrelated."""
+import numpy as np
+
+import clocks
+import sound
+
+SECONDS = 300
+LETTERS = "BCD"
+
+
+def late(place, letter):
+    return -np.dot(place, np.subtract(sound.FRAME[letter], sound.FRAME["C"])) / clocks.SOUND
+
+
+def sky(size, rng):
+    """Square root of the cross-spectrum of a sea surface that sounds everywhere, strongest straight above."""
+    up = np.arcsin(np.sqrt(rng.uniform(0, 1, 4000)))
+    turn = rng.uniform(0, 2 * np.pi, 4000)
+    places = np.c_[np.cos(up) * np.cos(turn), np.cos(up) * np.sin(turn), np.sin(up)]
+    delays = np.array([[late(p, x) for x in LETTERS] for p in places])
+    rough = np.linspace(0, sound.RATE / 2, 1500)
+    wave = np.exp(-2j * np.pi * rough[:, None, None] * delays[None])
+    cross = np.einsum("fpi,fpj->fij", wave, wave.conj()) / len(places) + 1e-6 * np.eye(3)
+    root = np.linalg.cholesky(cross)
+    tone = np.fft.rfftfreq(size, 1 / sound.RATE)
+    return tone, np.array([[np.interp(tone, rough, root[:, i, j].real) + 1j * np.interp(tone, rough, root[:, i, j].imag)
+                            for j in range(3)] for i in range(3)])
+
+
+def made_up(shift, drift, own, ships, seed):
+    rng = np.random.default_rng(seed)
+    size = sound.READING * sound.RATE
+    tone, root = sky(size, rng)
+    out = {x: [] for x in LETTERS}
+    places = [np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+              for e, a in zip(rng.uniform(0.05, 0.6, ships), rng.uniform(0, 2 * np.pi, ships))]
+    for part in range(SECONDS // sound.READING):
+        free = np.fft.rfft(rng.normal(size=(3, size)), axis=1)
+        heard = np.einsum("ijf,jf->if", root, free)
+        for place in places:
+            wave = np.fft.rfft(rng.normal(size=size)) * rng.uniform(0.5, 1.0)
+            heard += np.array([wave * np.exp(-2j * np.pi * tone * late(place, x)) for x in LETTERS])
+        for i, x in enumerate(LETTERS):
+            wait = shift.get(x, 0) + drift.get(x, 0) * (part + 0.5) * sound.READING
+            wave = np.fft.irfft(heard[i] * np.exp(-2j * np.pi * tone * wait), size)
+            out[x].append(wave / wave.std() + own * rng.normal(size=size))
+    return {x: np.concatenate(parts) for x, parts in out.items()}
+
+
+for name, shift, drift, own, ships, due in (
+        ("good clocks, the sea alone", {}, {}, 0.5, 0, "STEADY"),
+        ("good clocks, the sea under the noise of the instruments", {}, {}, 1.0, 0, "STEADY"),
+        ("good clocks, three ships of changing strength", {}, {}, 1.0, 3, "STEADY"),
+        ("D late by 300 us", {"D": 3e-4}, {}, 1.0, 0, "STEADY"),
+        ("D late by 20 ms", {"D": 2e-2}, {}, 1.0, 3, "STEADY"),
+        ("D drifts by 1 in a million, three ships", {}, {"D": 1e-6}, 1.0, 3, "NO"),
+        ("D drifts by 1 in a million, the sea alone", {}, {"D": 1e-6}, 0.5, 0, "NO"),
+        ("D drifts by 0.2 in a million", {}, {"D": 2e-7}, 1.0, 3, "UNCLEAR"),
+        ("nothing in common", {}, {}, 300.0, 0, "NOT READABLE")):
+    print(name)
+    got = sound.pairs_of(made_up(shift, drift, own, ships, 5))
+    assert got == due, (name, got, due)
+print("all checks passed")
