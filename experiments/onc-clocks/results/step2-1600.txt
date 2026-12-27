@@ -1,0 +1,21 @@
+B ICLISTENHF6094_20251115T160000.000Z.flac 19200000 samples, 300.0000 s
+C ICLISTENHF6093_20251115T160000.000Z.flac 19200000 samples, 300.0000 s
+D ICLISTENHF6092_20251115T160000.000Z.flac 19200000 samples, 300.0000 s
+BC without 100 sharp tones: common noise around 293 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+BC with lines: common noise around 81 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+BD without 107 sharp tones: common noise around -212 us (the frame allows 946); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+BD with lines: common noise around -213 us (the frame allows 946); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+CD without 97 sharp tones: common noise around -328 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+CD with lines: common noise around -190 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+without the lines: largest move between thirds 0.0 us, error of a reading 0.0 us: STEADY
+with them: largest move between thirds 0.0 us, error of a reading 0.0 us: STEADY
+the same with D made to fall behind by 100 us:
+BC without 100 sharp tones: common noise around 293 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+BC with lines: common noise around 81 us (the frame allows 674); moves 0 0 0 0 0 0 0 0 0 0; thirds 0.0 0.0 0.0; error of one reading 0.0
+BD without 60 sharp tones: common noise around -55 us (the frame allows 946); moves -45 -35 -24 -15 -5 5 16 25 35 45; thirds -29.8 5.2 35.2; error of one reading 0.0
+BD with lines: common noise around 26 us (the frame allows 946); moves -45 -35 -25 -15 -5 5 15 24 35 45; thirds -30.0 4.9 34.8; error of one reading 0.0
+CD without 46 sharp tones: common noise around -144 us (the frame allows 674); moves -45 -35 -24 -15 -5 5 16 25 35 45; thirds -29.8 5.2 35.3; error of one reading 0.2
+CD with lines: common noise around -146 us (the frame allows 674); moves -45 -35 -25 -15 -5 5 15 25 35 45; thirds -29.9 5.0 35.2; error of one reading 0.2
+without the lines: largest move between thirds 65.1 us, error of a reading 0.2 us: UNCLEAR
+with them: largest move between thirds 65.1 us, error of a reading 0.2 us: UNCLEAR
+recording STEADY, with the drift put in UNCLEAR: STEADY

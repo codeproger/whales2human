@@ -1,0 +1,21 @@
+unit of the offset: s
+Barkley 2025-06-15: no answer (fewer than four instruments give an offset)
+Barkley 2025-11-15: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.992, largest constant 0.0 us)
+Barkley 2026-06-15: unclear (within one sample 0.999, steady within one sample 0.999, wandering past 68 us 0.000, status unchanged 0.988, largest constant 0.0 us)
+Barkley 2026-12-26: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.994, largest constant 0.0 us)
+Barkley: UNCLEAR
+Clayoquot 2025-06-15: no answer (fewer than four instruments give an offset)
+Clayoquot 2025-11-15: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.992, largest constant 0.0 us)
+Clayoquot 2026-06-15: no answer (fewer than four instruments give an offset)
+Clayoquot 2026-12-26: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 1.000, largest constant 0.0 us)
+Clayoquot: TOGETHER
+Cascadia 2025-06-15: no answer (fewer than four instruments give an offset)
+Cascadia 2025-11-15: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.998, largest constant 0.0 us)
+Cascadia 2026-06-15: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.999, largest constant 0.0 us)
+Cascadia 2026-12-26: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 1.000, largest constant 0.0 us)
+Cascadia: TOGETHER
+Endeavour 2025-06-15: no answer (fewer than four instruments give an offset)
+Endeavour 2025-11-15: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 0.999, largest constant 0.0 us)
+Endeavour 2026-06-15: no answer (fewer than four instruments give an offset)
+Endeavour 2026-12-26: together (within one sample 1.000, steady within one sample 1.000, wandering past 68 us 0.000, status unchanged 1.000, largest constant 0.0 us)
+Endeavour: TOGETHER
