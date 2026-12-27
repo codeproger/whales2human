@@ -1,0 +1,6 @@
+2025-11-15T00:00, 100 to 4000 Hz, without the lines: largest move between thirds 24.7 us, error of a reading 3.7 us: UNCLEAR
+2025-11-15T04:00, 100 to 4000 Hz, without the lines: largest move between thirds 40.4 us, error of a reading 6.7 us: UNCLEAR
+2025-11-15T08:00, 100 to 4000 Hz, without the lines: largest move between thirds 14.6 us, error of a reading 6.3 us: STEADY
+2025-11-15T12:00, 100 to 4000 Hz, without the lines: largest move between thirds 12.9 us, error of a reading 5.9 us: STEADY
+2025-11-15T16:00, 100 to 4000 Hz, without the lines: largest move between thirds 15.3 us, error of a reading 2.0 us: STEADY
+2025-11-15T20:00, 100 to 4000 Hz, without the lines: largest move between thirds 28.1 us, error of a reading 0.3 us: UNCLEAR

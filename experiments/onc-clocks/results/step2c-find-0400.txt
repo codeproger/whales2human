@@ -1,0 +1,1 @@
+2025-11-15T04:00: {'all': 1, 'still': 1, 'above': 0, 'kept': 0, 'widest_gap': 360, 'enough': False}; with B and D moved by 2 and 5 s: 0

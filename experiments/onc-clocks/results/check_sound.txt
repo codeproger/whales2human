@@ -1,0 +1,20 @@
+good clocks, the sea alone: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in UNCLEAR: STEADY
+good clocks, the sea under the noise of the instruments: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in NO: STEADY
+good clocks, three ships of changing strength: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in UNCLEAR: STEADY
+good clocks, 40 tones of the instruments: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in UNCLEAR: STEADY
+D late by 300 us: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in NO: STEADY
+D late by 20 ms: STEADY; with the lines STEADY
+    recording STEADY, with the drift put in UNCLEAR: STEADY
+D drifts by 1 in a million, three ships: NO; with the lines NO
+D drifts by 1 in a million, the sea alone: NO; with the lines NO
+D drifts by 1 in a million, the sea and 40 tones by the own count: NO; with the lines STEADY
+D drifts by 1 in a million, three ships and 40 tones by the own count: NO; with the lines NO
+D drifts by 0.2 in a million: UNCLEAR; with the lines UNCLEAR
+nothing in common: NOT READABLE; with the lines NOT READABLE
+a drift, nothing in common, 40 strong tones by the own count: NOT READABLE; with the lines STEADY
+all checks passed

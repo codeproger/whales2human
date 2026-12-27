@@ -1,0 +1,14 @@
+Barkley 2025-06-15 status {'4': 851, '5': 588} | offset from the own pulse: half within 0.489 us, largest 9.52 us
+Barkley 2025-11-15 status {'4': 38, '5': 5718} | offset from the own pulse: half within 0.000 us, largest 1.10 us
+Barkley 2026-06-15 status {'4': 60, '5': 5696} | offset from the own pulse: half within 0.000 us, largest 101.81 us
+Barkley 2026-12-26 status {'4': 30, '5': 5726} | offset from the own pulse: half within 0.000 us, largest 1.22 us
+Cascadia 2025-11-15 status {'4': 8, '5': 5748} | offset from the own pulse: half within 0.000 us, largest 0.98 us
+Cascadia 2026-06-15 status {'4': 6, '5': 5750} | offset from the own pulse: half within 0.000 us, largest 0.61 us
+Cascadia 2026-12-26 status {'5': 5756} | offset from the own pulse: half within 0.000 us, largest 0.25 us
+Clayoquot 2025-11-15 status {'4': 39, '5': 5717} | offset from the own pulse: half within 0.000 us, largest 0.98 us
+Clayoquot 2026-06-15 status {'5': 4317} | offset from the own pulse: half within 0.000 us, largest 0.86 us
+Clayoquot 2026-12-26 status {'5': 5756} | offset from the own pulse: half within 0.000 us, largest 0.12 us
+Endeavour 2025-11-15 status {'4': 7, '5': 5749} | offset from the own pulse: half within 0.000 us, largest 0.73 us
+Endeavour 2026-06-15 status {'4': 21, '5': 4296} | offset from the own pulse: half within 0.000 us, largest 0.98 us
+Endeavour 2026-12-26 status {'5': 5756} | offset from the own pulse: half within 0.000 us, largest 0.12 us
+all, status: {'4': 1060, '5': 66573}

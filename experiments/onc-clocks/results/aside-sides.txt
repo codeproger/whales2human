@@ -1,0 +1,6 @@
+2025-11-15T0000: 7 arrivals, degrees from the x of the frame: 0-10: 3, 10-20: 4
+2025-11-15T0400: 1 arrivals, degrees from the x of the frame: 40-50: 1
+2025-11-15T0800: 0 arrivals, degrees from the x of the frame: none
+2025-11-15T1200: 3 arrivals, degrees from the x of the frame: 90-100: 2, 100-110: 1
+2025-11-15T1600: 71 arrivals, degrees from the x of the frame: 10-20: 17, 20-30: 49, 50-60: 3, 300-310: 1, 310-320: 1
+2025-11-15T2000: 20 arrivals, degrees from the x of the frame: 40-50: 1, 50-60: 14, 120-130: 2, 270-280: 1, 350-360: 2

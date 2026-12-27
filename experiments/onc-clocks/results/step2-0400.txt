@@ -1,0 +1,21 @@
+B ICLISTENHF6094_20251115T040000.000Z.flac 19200000 samples, 300.0000 s
+C ICLISTENHF6093_20251115T040000.000Z.flac 19200000 samples, 300.0000 s
+D ICLISTENHF6092_20251115T040000.000Z.flac 19200000 samples, 300.0000 s
+BC without 137 sharp tones: moves -1 -1 0 0 1 0 0 0 -0 0; thirds -0.5 0.5 0.0; error of one reading 0.5 (window of 2.2 ms laid at 295 us, which is not a delay; the frame allows delays up to 674)
+BC with lines: moves -1 -0 0 0 1 1 1 0 -0 0; thirds -0.1 1.0 0.0; error of one reading 0.5 (window of 2.2 ms laid at 299 us, which is not a delay; the frame allows delays up to 674)
+BD without 141 sharp tones: moves 0 1 0 -0 0 -0 0 0 -0 0; thirds 0.4 0.2 -0.2; error of one reading 0.6 (window of 2.2 ms laid at -200 us, which is not a delay; the frame allows delays up to 946)
+BD with lines: moves 0 1 0 -0 0 0 0 0 -0 0; thirds 0.4 0.3 0.0; error of one reading 0.5 (window of 2.2 ms laid at -200 us, which is not a delay; the frame allows delays up to 946)
+CD without 126 sharp tones: moves 0 0 0 1 -0 0 0 -0 0 0; thirds 0.5 0.0 0.0; error of one reading 0.4 (window of 2.2 ms laid at -177 us, which is not a delay; the frame allows delays up to 674)
+CD with lines: moves -0 0 0 0 -0 0 0 -0 0 -0; thirds 0.2 -0.2 -0.3; error of one reading 0.4 (window of 2.2 ms laid at -182 us, which is not a delay; the frame allows delays up to 674)
+without the lines: largest move between thirds 1.0 us, error of a reading 0.6 us: STEADY
+with them: largest move between thirds 1.1 us, error of a reading 0.5 us: STEADY
+the same with D made to fall behind by 100 us:
+BC without 137 sharp tones: moves -1 -1 0 0 1 0 0 0 -0 0; thirds -0.5 0.5 0.0; error of one reading 0.5 (window of 2.2 ms laid at 295 us, which is not a delay; the frame allows delays up to 674)
+BC with lines: moves -1 -0 0 0 1 1 1 0 -0 0; thirds -0.1 1.0 0.0; error of one reading 0.5 (window of 2.2 ms laid at 299 us, which is not a delay; the frame allows delays up to 674)
+BD without 55 sharp tones: moves -45 -33 -25 -15 -5 4 15 25 35 45; thirds -29.7 4.9 35.0; error of one reading 0.6 (window of 2.2 ms laid at -150 us, which is not a delay; the frame allows delays up to 946)
+BD with lines: moves -45 -34 -25 -15 -5 5 15 25 34 45; thirds -29.8 5.0 34.8; error of one reading 0.5 (window of 2.2 ms laid at -150 us, which is not a delay; the frame allows delays up to 946)
+CD without 66 sharp tones: moves -44 -34 -24 -14 -5 6 16 25 35 45; thirds -29.2 5.5 35.2; error of one reading 0.3 (window of 2.2 ms laid at -116 us, which is not a delay; the frame allows delays up to 674)
+CD with lines: moves -44 -35 -24 -14 -5 5 15 25 35 45; thirds -29.3 5.2 35.2; error of one reading 0.4 (window of 2.2 ms laid at -121 us, which is not a delay; the frame allows delays up to 674)
+without the lines: largest move between thirds 64.7 us, error of a reading 0.6 us: UNCLEAR
+with them: largest move between thirds 64.6 us, error of a reading 0.5 us: UNCLEAR
+recording STEADY, with the drift put in UNCLEAR: STEADY

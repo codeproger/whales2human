@@ -1,0 +1,7 @@
+60 clicks from 200 degrees: found 60, {'all': 60, 'still': 4, 'above': 0, 'kept': 45, 'widest_gap': 160, 'enough': True}, 90% of errors under 2.0 us
+a steady source and no clicks: nothing found
+60 clicks from one place, one a second: {'all': 60, 'still': 0, 'above': 0, 'kept': 3, 'widest_gap': 350, 'enough': False}; rows [60]
+all round, -40 to 60 up: ['KNOWN', 'KNOWN', 'KNOWN', 'KNOWN', 'KNOWN', 'KNOWN']; largest miss 4 us; last: ± 9 5 6 us, 1.5 degrees
+half round, 0 to 50 up: ['KNOWN', 'KNOWN', 'KNOWN', 'KNOWN', 'KNOWN', 'KNOWN']; largest miss 8 us; last: ± 12 10 11 us, 1.5 degrees
+sixty degrees, 5 to 15 up: ['NOT KNOWN', 'NOT KNOWN', 'NOT KNOWN', 'NOT KNOWN', 'NOT KNOWN', 'NOT KNOWN']; largest miss 18 us; last: ± 24 14 12 us, 2.2 degrees
+all checks passed
